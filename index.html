@@ -4,458 +4,259 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sean Kopanski</title>
+<meta name="description" content="Sean Kopanski studies accounting and enterprise risk management at Penn State and writes about what drives markets.">
+<meta property="og:title" content="Sean Kopanski">
+<meta property="og:description" content="I study accounting and enterprise risk management at Penn State and write about what drives markets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skopanski.com/">
+<link rel="canonical" href="https://skopanski.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%234a1726'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --wine: #4a1726; --ink: #2a1118; --muted: #6d4a54; --line: #c9b3b9; --pale: #f0dce1; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: 'Hanken Grotesk', sans-serif; font-size: 18px; line-height: 1.55; }
+  a { color: var(--wine); text-underline-offset: 4px; }
+  a:hover { color: #8a2f49; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #d58a9d; outline-offset: 3px; }
+  .wrap { max-width: 1048px; margin: 0 auto; padding-inline: 24px; }
 
-  :root {
-    --text: #1a1a18;
-    --text-secondary: #6b6b67;
-    --text-tertiary: #a0a09b;
-    --bg: #faf9f7;
-    --bg-secondary: #f2f0ec;
-    --border: rgba(0,0,0,0.1);
-    --border-hover: rgba(0,0,0,0.2);
-    --accent: #1a1a18;
-    --max: 680px;
-  }
+  /* Top band: menu on every page, headline on Home */
+  .band { background: var(--wine); color: #fff; padding: 20px 0; }
+  .band a { color: #fff; text-decoration: none; padding: 10px 0; font-size: 16px; }
+  .band a:hover { text-decoration: underline; }
+  .band a.name { font-size: 18px; font-weight: 700; }
+  .menu, .menu nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
+  .menu { justify-content: space-between; }
+  .intro h1 { margin: 80px 0 0; max-width: 900px; font-size: clamp(32px, 4.8vw, 52px); font-weight: 500; line-height: 1.16; letter-spacing: -0.025em; text-wrap: pretty; }
+  .intro p { margin: 24px 0 48px; max-width: 620px; font-size: 19px; color: var(--pale); }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --text: #f0ede8;
-      --text-secondary: #a09d98;
-      --text-tertiary: #6b6865;
-      --bg: #141412;
-      --bg-secondary: #1e1d1b;
-      --border: rgba(255,255,255,0.1);
-      --border-hover: rgba(255,255,255,0.2);
-      --accent: #f0ede8;
-    }
-  }
+  /* Pages: only the open one shows */
+  [data-page] { display: none; }
+  [data-page].open { display: block; }
 
-  html { scroll-behavior: smooth; }
+  /* Home sections */
+  .part { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 48px; padding: 44px 0; border-top: 1px solid var(--line); }
+  .part:first-of-type { border-top: 0; }
+  .part h2 { margin: 0 0 8px; font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+  .part h3 { margin: 0 0 4px; font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+  .part p { margin: 0; font-size: 17px; max-width: 560px; }
+  .part .meta, .post .meta { font-size: 16px; color: var(--muted); }
+  .part .meta { margin-bottom: 8px; }
+  .part article + article { margin-top: 32px; }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-  }
+  /* Articles and About */
+  .post { max-width: 680px; padding: 56px 0 40px; }
+  .post h1 { margin: 0 0 8px; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; }
+  .post .meta { margin: 0 0 36px; }
+  .post p { margin: 0 0 22px; line-height: 1.65; }
 
-  .outer {
-    max-width: calc(var(--max) + 4rem);
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
+  /* Resume */
+  .resume { padding: 56px 0 24px; }
+  .resume h1 { margin: 0; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; }
+  .resume h2 { margin: 48px 0 16px; font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; color: var(--wine); }
+  .job { display: grid; grid-template-columns: 1fr 2fr; gap: 8px 48px; padding: 22px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  .job h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }
+  .job p { margin: 0; font-size: 17px; }
+  .job .meta { font-size: 16px; color: var(--muted); }
+  .job .role { font-weight: 600; }
+  .job ul { margin: 8px 0 0; padding-left: 20px; font-size: 17px; }
+  .job li + li { margin-top: 6px; }
 
-  /* NAV */
-  nav {
-    padding: 1.75rem 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 0.5px solid var(--border);
-    margin-bottom: 0;
-  }
-
-  .nav-name {
-    font-family: 'Lora', serif;
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -0.2px;
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 13px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .nav-links a:hover { color: var(--text); }
-
-  /* PAGE SECTIONS */
-  .page { display: none; }
-  .page.active { display: block; }
-
-  /* HERO */
-  .hero {
-    padding: 4rem 0 3.5rem;
-    border-bottom: 0.5px solid var(--border);
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-tertiary);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .hero h1 {
-    font-family: 'Lora', serif;
-    font-size: clamp(30px, 5vw, 40px);
-    font-weight: 500;
-    line-height: 1.22;
-    letter-spacing: -0.4px;
-    margin-bottom: 22px;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--text-secondary);
-  }
-
-  .hero-bio {
-    font-size: 15px;
-    color: var(--text-secondary);
-    line-height: 1.85;
-    max-width: 520px;
-    margin-bottom: 28px;
-  }
-
-  .hero-bio strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .hero-btns {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
-    padding: 9px 20px;
-    border-radius: 24px;
-    border: 0.5px solid var(--border-hover);
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: all 0.15s;
-  }
-
-  .btn:hover { background: var(--bg-secondary); color: var(--text); }
-
-  .btn-primary {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
-  }
-
-  .btn-primary:hover { opacity: 0.82; background: var(--text); color: var(--bg); }
-
-  /* SECTIONS */
-  .section { padding: 2.5rem 0; border-bottom: 0.5px solid var(--border); }
-  .section:last-child { border-bottom: none; }
-
-  .section-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 18px;
-  }
-
-  .section-title {
-    font-family: 'Lora', serif;
-    font-size: 20px;
-    font-weight: 500;
-  }
-
-  .section-all {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--text-tertiary);
-    text-decoration: none;
-    cursor: pointer;
-    transition: color 0.15s;
-    background: none;
-    border: none;
-  }
-
-  .section-all:hover { color: var(--text-secondary); }
-
-  /* JOURNAL */
-  .journal-entry {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    padding: 18px 0;
-    border-top: 0.5px solid var(--border);
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-
-  .journal-entry:hover { opacity: 0.7; }
-
-  .entry-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 6px;
-  }
-
-  .entry-title {
-    font-family: 'Lora', serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .entry-date {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-tertiary);
-    white-space: nowrap;
-    padding-top: 3px;
-    flex-shrink: 0;
-  }
-
-  .entry-preview {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.65;
-    margin-bottom: 8px;
-  }
-
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--bg-secondary);
-    color: var(--text-tertiary);
-    display: inline-block;
-    margin-right: 4px;
-  }
-
-  /* ABOUT PAGE */
-  .about-content {
-    padding: 3rem 0;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-  }
-
-  .about-content h2 {
-    font-family: 'Lora', serif;
-    font-size: 28px;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
-    line-height: 1.3;
-  }
-
-  .about-content p {
-    font-size: 15px;
-    color: var(--text-secondary);
-    line-height: 1.85;
-    margin-bottom: 1.25rem;
-    max-width: 560px;
-  }
-
-  .about-content p strong { color: var(--text); font-weight: 500; }
-
-  .about-content p em { font-family: 'Lora', serif; font-style: italic; }
-
-  /* JOURNAL FULL PAGE */
-  .journal-full {
-    padding: 3rem 0;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-  }
-
-  .journal-full h2 {
-    font-family: 'Lora', serif;
-    font-size: 28px;
-    font-weight: 500;
-    margin-bottom: 6px;
-    line-height: 1.3;
-  }
-
-  .journal-full .post-meta {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--text-tertiary);
-    margin-bottom: 2rem;
-  }
-
-  .journal-full p {
-    font-size: 15px;
-    color: var(--text-secondary);
-    line-height: 1.9;
-    margin-bottom: 1.25rem;
-    max-width: 580px;
-  }
-
-  .journal-full p strong { color: var(--text); font-weight: 500; }
-
-  .back-btn {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--text-tertiary);
-    text-decoration: none;
-    margin-bottom: 2rem;
-    display: inline-block;
-    transition: color 0.15s;
-  }
-
-  .back-btn:hover { color: var(--text-secondary); }
-
-  /* FOOTER */
-  footer {
-    padding: 2rem 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 0.5px solid var(--border);
-    margin-top: 1rem;
-  }
-
-  .footer-note {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--text-tertiary);
-  }
-
-  .footer-links { display: flex; gap: 20px; }
-
-  .footer-links a {
-    font-size: 12px;
-    color: var(--text-tertiary);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .footer-links a:hover { color: var(--text-secondary); }
-
-  /* MOBILE */
-  @media (max-width: 600px) {
-    .nav-links { gap: 16px; }
-    .hero { padding: 2.5rem 0 2.5rem; }
-    .entry-top { flex-direction: column; gap: 4px; }
-  }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 16px; color: var(--muted); }
+  @media (max-width: 700px) { .part, .job { grid-template-columns: 1fr; } .intro h1 { margin-top: 48px; } }
 </style>
 </head>
 <body>
 
-<div class="outer">
-  <nav>
-    <a class="nav-name" href="#home">Sean Kopanski</a>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#journal">Journal</a></li>
+<div class="band">
+  <div class="wrap">
+    <header class="menu">
+      <a class="name" href="#home">Sean Kopanski</a>
+      <nav>
+        <a href="#writing">Writing</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#resume">Résumé</a>
+      </nav>
+    </header>
+    <div class="intro open" data-page="home">
+      <h1>I'm curious about what drives markets.</h1>
+      <p>I study accounting and enterprise risk management at Penn State. I write about markets, geopolitics, and what I'm learning through my work.</p>
+    </div>
+  </div>
+</div>
 
-      <li><a href="#about">About</a></li>
-    </ul>
-  </nav>
+<main class="wrap">
 
   <!-- HOME -->
-  <div id="page-home" class="page active">
-    <div class="hero">
-      <div class="hero-label">Penn State · iMAcc · ERM · Class of 2028</div>
-      <h1>Figuring out how <em>markets,<br>risk, and people</em> all connect.</h1>
-      <p class="hero-bio">
-        I'm Sean — a 21-year-old accounting and risk management student who spends too much time thinking about markets and not enough time sleeping. I'm not the smartest person in the room, but I ask a lot of questions and I write everything down. This is that.
-      </p>
-      <div class="hero-btns">
-        <a class="btn btn-primary" href="#about">About me</a>
+  <div class="open" data-page="home">
 
+    <!-- To add an article, copy the <article> block and put the newest one first -->
+    <section class="part" id="writing">
+      <div>
+        <h2>Latest writing</h2>
+        <p>Articles on markets, geopolitics, and whatever else I've been thinking about.</p>
       </div>
-    </div>
-
-    <div class="section">
-      <div class="section-row">
-        <span class="section-title">Journal</span>
-        <a class="section-all" href="#journal">all entries →</a>
+      <div>
+        <article>
+          <h3><a href="#iran-and-oil">Iran and Oil</a></h3>
+          <p class="meta">April 20, 2026</p>
+          <p>Even if Trump wanted a deal with Iran, he does not have a stable counterparty. What that could mean for the Strait of Hormuz and the price of oil.</p>
+        </article>
       </div>
+    </section>
 
-      <!-- ENTRY: iran-and-oil -->
-      <a class="journal-entry" href="#iran-and-oil">
-        <div class="entry-top">
-          <div class="entry-title">Iran and Oil</div>
-          <div class="entry-date">Apr 20, 2026</div>
-        </div>
-        <p class="entry-preview">Even if Trump wanted a deal with Iran, he does not have a stable counterparty. My thesis is that this will cause oil to stay up long term.</p>
-        <span class="tag">geopolitics</span>
-        <span class="tag">energy</span>
-      </a>
+    <!-- To add a project, copy the <article> block -->
+    <section class="part" id="work">
+      <div>
+        <h2>Work</h2>
+      </div>
+      <div>
+        <article>
+          <h3><a href="#resume">Experience</a></h3>
+          <p>My internships, finance society research, coaching, and leadership roles.</p>
+        </article>
+      </div>
+    </section>
 
-    </div>
+    <section class="part">
+      <div>
+        <h2>About</h2>
+      </div>
+      <div>
+        <article>
+          <h3><a href="#about">A little about me</a></h3>
+          <p>What I'm interested in and how to get in touch.</p>
+        </article>
+      </div>
+    </section>
   </div>
 
   <!-- ABOUT -->
-  <div id="page-about" class="page" data-title="About">
-    <div class="about-content">
-      <a class="back-btn" href="#home">← back</a>
-      <h2>Hi, I'm Sean.</h2>
-      <p>
-        I'm a Penn State student pursuing dual degrees in accounting and enterprise risk management, with plans to graduate in 2028.
-      </p>
-      <p>
-        Most people would probably describe that as a pretty standard path into finance. For me, it's become a way to understand how different pieces of the world fit together. I like tracing connections — how politics influences markets, how interest rates change business decisions, or how the people running a company shape the risks investors often overlook.
-      </p>
-      <p>
-        I started this site because writing helps me think. Whenever I learn something interesting, I write it down, organize my thoughts, and share it. Sometimes I'll be right, sometimes I'll be wrong, but every post is part of getting better at asking questions and understanding the world a little more clearly.
-      </p>
-      <p>
-        I'm not trying to convince anyone I'm an expert. I'm just documenting what I'm learning and how I'm thinking along the way.
-      </p>
-      <p style="margin-top: 2rem;">
-        <a class="btn btn-primary" href="https://outlook.office.com/bookwithme/user/7f57b37b02ac4de3919cf64a2608c874@psu.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank">Get in touch</a>
-      </p>
+  <div data-page="about" data-title="About">
+    <div class="post">
+      <h1>About</h1>
+      <p style="margin-top: 32px">I'm a Penn State student pursuing a Master of Accounting alongside a degree in Enterprise Risk Management. I graduate in May 2028.</p>
+      <p>A mentor once challenged me to consider how the events happening around me might affect financial markets. That question has stuck with me and continues to shape what I'm interested in learning.</p>
+      <p>My interests span geopolitics, macroeconomics, risk management, and technical accounting. Outside the classroom, I'm an intern at KMRD Partners, a commercial insurance brokerage.</p>
+      <p>I use this website to explore ideas, document my professional development, and share what I learn along the way.</p>
+      <p>If something here interests you, I'd be happy to talk. <a href="https://outlook.office.com/bookwithme/user/7f57b37b02ac4de3919cf64a2608c874@psu.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener">Find a time with me</a> or <a href="mailto:seankopanski@gmail.com">send me an email</a>.</p>
     </div>
   </div>
 
-  <!-- JOURNAL -->
-  <div id="page-journal" class="page" data-title="Journal">
-    <div class="journal-full">
-      <a class="back-btn" href="#home">← back</a>
-      <h2>Journal</h2>
-      <p class="post-meta" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text-tertiary);margin-bottom:2rem;">Writing about markets, risk, and whatever else I can't stop thinking about.</p>
+  <!-- RESUME -->
+  <div data-page="resume" data-title="Résumé">
+    <div class="resume">
+      <h1>Résumé</h1>
 
-      <!-- ENTRY: iran-and-oil -->
-      <a class="journal-entry" href="#iran-and-oil">
-        <div class="entry-top">
-          <div class="entry-title">Iran and Oil</div>
-          <div class="entry-date">Apr 20, 2026</div>
+      <h2>Education</h2>
+      <section class="job">
+        <div>
+          <h3>Penn State, Smeal College of Business</h3>
+          <p class="meta">Graduating May 2028<br>University Park, PA</p>
         </div>
-        <p class="entry-preview">Even if Trump wanted a deal with Iran, he does not have a stable counterparty. My thesis is that this will cause oil to stay up long term.</p>
-        <span class="tag">geopolitics</span>
-        <span class="tag">energy</span>
-      </a>
+        <div>
+          <p class="role">Integrated Master of Accounting (iMAcc)</p>
+          <ul>
+          <li>Bachelor of Science in Accounting</li>
+          <li>Bachelor of Science in Enterprise Risk Management</li>
+          <li>CPA eligibility expected May 2028 (Pennsylvania)</li>
+          </ul>
+        </div>
+      </section>
 
+      <h2>Experience</h2>
+      <section class="job">
+        <div>
+          <h3>Baker Tilly</h3>
+          <p class="meta">Jan 2027 to Apr 2027<br>Philadelphia, PA</p>
+        </div>
+        <div>
+          <p class="role">Incoming Audit Intern</p>
+          <ul>
+          <li>Selected for an audit internship focused on assurance services for middle-market clients</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="job">
+        <div>
+          <h3>KMRD Partners</h3>
+          <p class="meta">May 2026 to present<br>Warrington, PA</p>
+        </div>
+        <div>
+          <p class="role">Property and Casualty Insurance Intern</p>
+          <ul>
+          <li>Reviewed and reconciled 100 commercial insurance policies against client coverage summaries, identifying discrepancies in coverage limits, pricing and policy wording</li>
+          <li>Participated in over 20 client, carrier and renewal strategy meetings</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="job">
+        <div>
+          <h3>Penn State Finance Society</h3>
+          <p class="meta">Aug 2025 to May 2026<br>State College, PA</p>
+        </div>
+        <div>
+          <p class="role">Investment Banking Sector Analyst</p>
+          <ul>
+          <li>Researched investment banking and tracked current M&amp;A activity across selected transactions</li>
+          <li>Analyzed the SpaceX-xAI merger and subsequent IPO, breaking down deal rationale and what it meant for retail investors suddenly holding SpaceX exposure through index funds</li>
+          <li>Presented investment banking and M&amp;A research to members twice</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="job">
+        <div>
+          <h3>Personal training</h3>
+          <p class="meta">Feb 2024 to present<br>Various locations</p>
+        </div>
+        <div>
+          <p class="role">Independent Coach</p>
+          <ul>
+          <li>Designed and delivered personalized programs for clients ranging from youth athletes to individuals with special needs</li>
+          <li>Adjusted plans as clients progressed or hit plateaus, drawing on performance data and client feedback</li>
+          </ul>
+        </div>
+      </section>
+
+      <h2>Leadership</h2>
+      <section class="job">
+        <div>
+          <h3>Theta Chi Fraternity</h3>
+          <p class="meta">Feb 2024 to present<br>State College, PA</p>
+        </div>
+        <div>
+          <p class="role">Vice President of Health &amp; Safety, Parents Weekend Chair, Intramural Sports Chair</p>
+          <ul>
+          <li>Lead chapter-wide health and safety initiatives, identifying risks in advance and building response plans for chapter events</li>
+          <li>Coordinated Parents Weekend for three consecutive semesters, including budgeting, vendors, logistics and day-of execution</li>
+          <li>Manage intramural sports scheduling and logistics across the academic year</li>
+          </ul>
+        </div>
+      </section>
+
+      <h2>Skills and interests</h2>
+      <section class="job">
+        <div><h3>Skills</h3></div>
+        <p>Microsoft Excel, PowerPoint, Word and Copilot. Generative AI Applications (IBM Certified).</p>
+      </section>
+      <section class="job">
+        <div><h3>Interests</h3></div>
+        <p>Geopolitics, equity research, cooking, college football, track and field, rhythm and blues.</p>
+      </section>
     </div>
   </div>
 
-  <!-- POST: iran-and-oil -->
-  <div id="page-iran-and-oil" class="page" data-title="Iran and Oil">
-    <div class="journal-full">
-      <a class="back-btn" href="#journal">← journal</a>
-      <h2>Iran and Oil</h2>
-      <div class="post-meta">Apr 20, 2026 · geopolitics · energy</div>
-
+  <!-- ARTICLE: iran-and-oil -->
+  <div data-page="iran-and-oil" data-title="Iran and Oil">
+    <article class="post">
+      <h1>Iran and Oil</h1>
+      <p class="meta">April 20, 2026</p>
       <p>Over the past few months, following the conflict in Iran has been something that has continually piqued my interest. Days before the conflict officially began I remember telling my friends that we are about to go to war with Iran. At the time I thought it was interesting that a major geopolitical conflict was so obviously about to start and nobody was talking about it.</p>
       <p>Then it happened, then I watched my brokerage account plummet.</p>
       <p>How could I have not seen this coming, I often frustratingly thought to myself. Days later I would talk with a personal mentor about this frustration, and what he told me really stuck. He told me I need to always be questioning how whatever happens is going to affect the market. Since then, I have not stopped asking this question. That simple question is the foundation of <a href="#home">skopanski.com</a> and exactly the skill I am developing.</p>
@@ -466,30 +267,36 @@
       <p>Trump wants to win the midterms. He likely wants to see the price of oil go down to help him in doing this, however he may also be okay with the US taking over the role of Hormuz's oil exports, injecting more revenue into the USA. Wherever Trump's mind is at, however, the case seems to be that even if he wanted a deal with Iran he does not have a stable counterparty.</p>
       <p>Therefore this brings me to my final argument. I believe that Iran will need to go through a significant restructuring of power over the country first to be in any position to broker and fulfill a deal with the United States. While Trump claims he is nearing a deal, it seems to be the case he is nearing a deal with people who do not have influence over making that deal possible. This was clearly shown with Ahmad Vahidi overriding what the foreign minister claimed. My thesis here is this will cause oil to stay up long term. Specifically, US oil export companies are worth watching here.</p>
       <p>My next steps will be to start deploying some of my cash into the iShares U.S. Oil &amp; Gas Exploration &amp; Production ETF (IEO). I will be closely watching the Lloyd's of London war risk premium pricing over Hormuz as I maintain this position.</p>
-    </div>
+      <p><a href="#home">Back to everything</a></p>
+    </article>
   </div>
 
   <footer>
-    <span class="footer-note">State College, PA · skopanski.com</span>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/sean-kopanski-8b83a8322/" target="_blank">LinkedIn</a>
-      <a href="mailto:seankopanski@gmail.com">Email</a>
-    </div>
+    <span>State College, PA</span>
+    <span><a href="https://www.linkedin.com/in/sean-kopanski-8b83a8322/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&nbsp; <a href="mailto:seankopanski@gmail.com">Email</a></span>
   </footer>
-
-</div>
+</main>
 
 <script>
-// Each page has its own link: skopanski.com/#about, /#journal, /#iran-and-oil
-function route() {
-  const id = location.hash.slice(1) || 'home';
-  const page = document.getElementById('page-' + id) || document.getElementById('page-home');
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p === page));
-  document.title = page.dataset.title ? page.dataset.title + ' | Sean Kopanski' : 'Sean Kopanski';
-  window.scrollTo({ top: 0, behavior: 'instant' });
+// Each page has its own link, like skopanski.com/#iran-and-oil
+const pages = document.querySelectorAll('[data-page]');
+function openPage() {
+  const hash = location.hash.slice(1);
+  let id = hash;
+  if (![...pages].some(p => p.dataset.page === id)) id = 'home';
+  let title = '';
+  pages.forEach(p => {
+    const on = p.dataset.page === id;
+    p.classList.toggle('open', on);
+    if (on && p.dataset.title) title = p.dataset.title;
+  });
+  document.title = title ? title + ' | Sean Kopanski' : 'Sean Kopanski';
+  // Writing and Work are sections of Home, so scroll to them
+  const part = document.querySelector('.part#' + (hash === 'writing' || hash === 'work' ? hash : 'none'));
+  if (part) part.scrollIntoView(); else window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', route);
-route();
+window.addEventListener('hashchange', openPage);
+openPage();
 </script>
 </body>
 </html>
